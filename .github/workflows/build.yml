@@ -38,6 +38,13 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: jars, pattern: "jar-*", merge-multiple: true }
+      - name: Usun numer wersji z nazw
+        run: |
+          cd jars
+          rm -f *-sources*.jar *-dev*.jar
+          for f in kolopa-client-*-*.jar; do
+            mv "$f" "$(echo "$f" | sed -E 's/-[0-9]+\.[0-9]+\.[0-9]+\.jar$/.jar/')"
+          done
       - uses: softprops/action-gh-release@v2
         with:
           files: jars/*.jar
