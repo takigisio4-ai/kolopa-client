@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "kolopa",
+  "version": "${version}",
+  "name": "KOLOPA Client",
+  "description": "Klient KOLOPA LAUNCHER: menu pod prawym Shiftem, moduly HUD.",
+  "authors": ["KOLOPA"],
+  "environment": "client",
+  "entrypoints": { "client": ["pl.kolopa.client.KolopaClient"] },
+  "depends": { "fabricloader": ">=0.19.3", "minecraft": "26.2", "java": ">=25", "fabric-api": "*" }
+}
